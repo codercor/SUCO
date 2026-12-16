@@ -2,7 +2,7 @@ const app = require("express")();
 const cors = require("cors");
 app.use(cors());
 const server = require("http").Server(app);
-const io = require("socket.io")(server, { cors: { origin: "*" }, allowEIO3: true });
+const io = require("socket.io")(server, { cors: { origin: "*" } });
 let clients = [];
 
 const messageModel = require("./models/messageModel");
