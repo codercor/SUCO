@@ -9,7 +9,7 @@ export default async function () {
 }
 
 function connect() {
-  socket = new io.connect("http://localhost:84", {
+  socket = io("http://localhost:84", {
     reconnection: true,
     reconnectionDelay: 1000,
     reconnectionDelayMax: 5000,
