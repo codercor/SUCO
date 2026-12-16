@@ -2,7 +2,7 @@ const app = require("express")();
 const cors = require("cors");
 app.use(cors());
 const server = require("http").Server(app);
-const io = require("socket.io")(server);
+const io = require("socket.io")(server, { cors: { origin: "*" }, allowEIO3: true });
 let clients = [];
 
 const messageModel = require("./models/messageModel");
@@ -25,7 +25,7 @@ app.get("/getMessages", async (req, res) => {
   }, 1000);
 });
 
-io.set("origins", "*:*");
+
 // Bağlanması
 io.on("connection", (socket) => {
   console.log("A user connected...");
